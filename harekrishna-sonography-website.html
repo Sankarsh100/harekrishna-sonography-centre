@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harekrishna Sonography Centre - Advanced Diagnostic Imaging</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #EA5A2B;
+            --primary-green: #009639;
+            --accent-orange: #FF6B35;
+            --accent-green: #00B843;
+            --warm-white: #fefefe;
+            --soft-gray: #f8fafc;
+            --medium-gray: #64748b;
+            --dark-gray: #1e293b;
+            --light-orange: #FFF4F0;
+            --light-green: #F0FAF4;
+            --gradient-medical: linear-gradient(135deg, var(--primary-orange), var(--primary-green));
+            --gradient-warm: linear-gradient(120deg, var(--light-orange), #FFE6D9, var(--accent-orange));
+            --gradient-green: linear-gradient(120deg, var(--light-green), #E6F7EC, var(--accent-green));
+            --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-orange: 0 10px 25px -5px rgba(234, 90, 43, 0.2);
+            --shadow-green: 0 10px 25px -5px rgba(0, 150, 57, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-gray);
+            background: var(--warm-white);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--warm-white);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-medical);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            color: var(--primary-green);
+        }
+        
+        .nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+        
+        .nav a:hover::after,
+        .nav a.active::after {
+            width: 100%;
+        }
+        
+        .cta-btn {
+            background: var(--gradient-medical);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--warm-white) 50%, var(--light-orange) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 150, 57, 0.05) 0%, transparent 70%);
+            transform: rotate(15deg);
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark-gray);
+        }
+        
+        .hero-text .highlight {
+            background: var(--gradient-medical);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            color: var(--medium-gray);
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-medical);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary-green);
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--primary-green);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .stat-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-top: 8px;
+        }
+        
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .visual-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-medium);
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+        }
+        
+        .visual-card:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .visual-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-medical);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .visual-text {
+            text-align: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--warm-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-tag {
+            background: var(--gradient-medical);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            color: var(--dark-gray);
+            margin-bottom: 24px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--medium-gray);
+        }
+        
+        .about-text p {
+            margin-bottom: 24px;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .feature-item {
+            background: var(--soft-gray);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-orange);
+        }
+        
+        .feature-item h4 {
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .feature-item p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Doctor Profile */
+        .doctor {
+            padding: 100px 0;
+            background: var(--soft-gray);
+        }
+        
+        .doctor-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .doctor-photo {
+            width: 300px;
+            height: 350px;
+            background: var(--gradient-medical);
+            border-radius: 24px;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doctor-photo::before {
+            content: '👨‍⚕️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 6rem;
+            opacity: 0.8;
+        }
+        
+        .doctor-info h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 12px;
+        }
+        
+        .doctor-credentials {
+            color: var(--primary-orange);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .doctor-speciality {
+            color: var(--medium-gray);
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+        
+        .doctor-bio {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--medium-gray);
+            margin-bottom: 24px;
+        }
+        
+        .doctor-reg {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            background: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        /* Services */
+        .services {
+            padding: 100px 0;
+            background: var(--warm-white);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-category {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-medical);
+        }
+        
+        .service-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-medical);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .service-category h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            color: var(--medium-gray);
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        /* Why Choose Us */
+        .why-choose {
+            padding: 100px 0;
+            background: var(--gradient-medical);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(-15deg);
+        }
+        
+        .why-choose .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .why-choose .section-title,
+        .why-choose .section-subtitle {
+            color: white;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2rem;
+        }
+        
+        .benefit-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+        
+        .benefit-item p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 100px 0;
+            background: var(--soft-gray);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+        
+        .contact-info {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-medical);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .contact-details p {
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+        
+        .contact-details a {
+            color: var(--primary-orange);
+            text-decoration: none;
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 100%;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(45deg, var(--soft-gray), var(--warm-white));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--medium-gray);
+            font-size: 1.2rem;
+            position: relative;
+        }
+        
+        .map-link {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-orange);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .map-link:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+        
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary-orange);
+            transform: translateY(-2px);
+        }
+        
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-orange);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 12px 20px;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .about-content,
+            .doctor-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">🏥</div>
+                <span>Harekrishna Sonography</span>
+            </a>
+            <nav class="nav">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#doctor">Doctor</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="tel:9356115517" class="cta-btn">Book Appointment</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in-up">
+                    <h1>Advanced <span class="highlight">Diagnostic Imaging</span> with Compassionate Care</h1>
+                    <p class="subtitle">State-of-the-art sonography services with accurate reporting and patient-friendly care in Jafrabad, Maharashtra.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn-primary">Book Appointment</a>
+                        <a href="#services" class="btn-secondary">Our Services</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Emergency Care</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3D/4D</span>
+                            <span class="stat-label">Advanced Imaging</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Accurate Reports</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual float">
+                    <div class="visual-card">
+                        <div class="visual-icon">🔬</div>
+                        <div class="visual-text">Precision Diagnostics</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">About Us</div>
+                <h2 class="section-title">Leading Diagnostic Excellence</h2>
+                <p class="section-subtitle">Harekrishna Sonography Centre is committed to providing the highest quality diagnostic imaging services with cutting-edge technology and compassionate patient care.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <p>Harekrishna Sonography Centre is a fully equipped and modern diagnostic ultrasound clinic committed to providing accurate and reliable imaging services. We offer patient-friendly care with a focus on comfort, safety and precise diagnosis.</p>
+                    <p>Our center is trusted by doctors and patients for high-quality sonography reporting, advanced imaging technology and compassionate service. We maintain the highest standards of medical excellence while ensuring a comfortable and welcoming environment for all our patients.</p>
+                </div>
+                <div class="about-features reveal">
+                    <div class="feature-item">
+                        <h4>Advanced Technology</h4>
+                        <p>State-of-the-art ultrasound equipment with 3D/4D capabilities</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Expert Care</h4>
+                        <p>Experienced radiologist with specialized training</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Patient Comfort</h4>
+                        <p>Hygienic, comfortable environment with compassionate service</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Accurate Reports</h4>
+                        <p>Reliable diagnostic reporting for better treatment outcomes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Profile -->
+    <section class="doctor" id="doctor">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Our Expert</div>
+                <h2 class="section-title">Meet Our Specialist</h2>
+            </div>
+            <div class="doctor-content">
+                <div class="doctor-photo reveal"></div>
+                <div class="doctor-info reveal">
+                    <h3>Dr. Arvind A. Aghav</h3>
+                    <div class="doctor-credentials">M.B.B.S., D.M.R.E.(Mumbai), FFM (UK certified)</div>
+                    <div class="doctor-speciality">Consulting Radiologist & Sonologist</div>
+                    <div class="doctor-bio">
+                        With strong clinical expertise in diagnostic radiology and extensive experience in ultrasound imaging, Dr. Arvind ensures accurate interpretation and guided clinical assistance for better patient treatment outcomes. His commitment to excellence and patient care has made him a trusted name in diagnostic imaging.
+                    </div>
+                    <div class="doctor-reg">Registration No.: 2016/12/5012</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Our Services</div>
+                <h2 class="section-title">Comprehensive Diagnostic Services</h2>
+                <p class="section-subtitle">We offer a complete range of sonography and imaging services with the latest technology and expert interpretation.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-category reveal">
+                    <div class="service-icon">🔍</div>
+                    <h3>General Sonography</h3>
+                    <ul class="service-list">
+                        <li>Whole Abdomen Sonography</li>
+                        <li>Abdominal & Pelvic Sonography</li>
+                        <li>Pediatric Sonography</li>
+                    </ul>
+                </div>
+                <div class="service-category reveal">
+                    <div class="service-icon">👶</div>
+                    <h3>Pregnancy & Obstetric</h3>
+                    <ul class="service-list">
+                        <li>Routine Pregnancy Scan</li>
+                        <li>Fetal Growth Scan</li>
+                        <li>NT scan Sonography</li>
+                        <li>3D / 4D Pregnancy Sonography</li>
+                        <li>Color Doppler for Pregnancy</li>
+                    </ul>
+                </div>
+                <div class="service-category reveal">
+                    <div class="service-icon">💓</div>
+                    <h3>Doppler Studies</h3>
+                    <ul class="service-list">
+                        <li>Arterial & Venous Doppler</li>
+                        <li>Renal Doppler</li>
+                        <li>Carotid Doppler</li>
+                        <li>Peripheral Doppler</li>
+                        <li>Obstetric Doppler</li>
+                        <li>Scrotal Doppler</li>
+                    </ul>
+                </div>
+                <div class="service-category reveal">
+                    <div class="service-icon">🫀</div>
+                    <h3>Organ & Special Sonography</h3>
+                    <ul class="service-list">
+                        <li>Breast Sonography</li>
+                        <li>Scrotal Sonography</li>
+                        <li>Hepatic / Liver Doppler</li>
+                        <li>Follicular Study</li>
+                    </ul>
+                </div>
+                <div class="service-category reveal">
+                    <div class="service-icon">🎯</div>
+                    <h3>Image-Guided Procedures</h3>
+                    <ul class="service-list">
+                        <li>USG Guided FNAC</li>
+                        <li>USG Guided Biopsy</li>
+                        <li>USG Guided Tapping</li>
+                        <li>Fluid Drainage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Why Choose Us</div>
+                <h2 class="section-title">Excellence in Every Aspect</h2>
+                <p class="section-subtitle">We combine advanced technology with compassionate care to deliver the best diagnostic imaging experience.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">🏥</div>
+                    <h4>Advanced Technology</h4>
+                    <p>High-resolution ultrasound system with latest imaging capabilities</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">✅</div>
+                    <h4>Accurate Reports</h4>
+                    <p>Reliable and detailed diagnostic reporting for precise treatment</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">🌟</div>
+                    <h4>Patient-Friendly</h4>
+                    <p>Hygienic and comfortable environment with compassionate care</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">👨‍⚕️</div>
+                    <h4>Expert Radiologist</h4>
+                    <p>Experienced and qualified specialist with proven expertise</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">💰</div>
+                    <h4>Affordable Charges</h4>
+                    <p>Quality healthcare services at reasonable and transparent pricing</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-icon">🚨</div>
+                    <h4>Emergency Care</h4>
+                    <p>24/7 availability for urgent diagnostic requirements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Contact Us</div>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Schedule your appointment or reach out for any diagnostic imaging needs.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Phone & WhatsApp</h4>
+                            <p><a href="tel:9356115517">9356115517</a></p>
+                            <p><a href="tel:8390584294">8390584294</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p><a href="mailto:drarvind.radiology@gmail.com">drarvind.radiology@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Address</h4>
+                            <p>Eklavya Chowk, In front of SBI Bank,<br>
+                            Tembhurni Road, Jafrabad,<br>
+                            District Jalna – 431206, Maharashtra, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h4>Clinic Timing</h4>
+                            <p>Monday – Saturday: 9:00 AM to 7:00 PM<br>
+                            Sunday & Emergency: Available on Call</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container reveal">
+                    <div class="map-placeholder">
+                        📍 View Location on Google Maps
+                        <a href="https://www.google.com/maps/search/Harekrishna%20Sonography%20Center/@20.190433502197266,76.01335906982422,17z?hl=en" target="_blank" class="map-link">Open in Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Harekrishna Sonography Centre</h3>
+                    <p>Advanced diagnostic imaging with compassionate care. Committed to providing accurate and reliable medical imaging services for better health outcomes.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📞</a>
+                        <a href="mailto:drarvind.radiology@gmail.com" class="social-link">📧</a>
+                        <a href="https://www.google.com/maps/search/Harekrishna%20Sonography%20Center/@20.190433502197266,76.01335906982422,17z?hl=en" target="_blank" class="social-link">📍</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#doctor">Doctor Profile</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">General Sonography</a></li>
+                        <li><a href="#">Pregnancy Scans</a></li>
+                        <li><a href="#">Doppler Studies</a></li>
+                        <li><a href="#">3D/4D Imaging</a></li>
+                        <li><a href="#">Guided Procedures</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Harekrishna Sonography Centre. All rights reserved. | Designed for medical excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', revealOnScroll);
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(254, 254, 254, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'var(--warm-white)';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+        
+        // Initialize reveal animations
+        revealOnScroll();
+    </script>
+</body>
+</html>
